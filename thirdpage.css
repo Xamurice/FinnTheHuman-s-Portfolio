@@ -1,0 +1,279 @@
+:root{
+  --ink:#eaf6ff;
+  --muted:#a8d8ff;
+  --accent:#7cf4ff;
+  --bg:#050511;
+  --card:#0b122c;
+  --edge:#9feaff;
+  --edgeSoft: rgba(124,244,255,.18);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:"Press Start 2P", monospace}
+
+/* background canvas */
+#bg{position:fixed;inset:0;z-index:0}
+
+/* header */
+.mini-header{
+  position:fixed;inset:0 0 auto 0;height:64px;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;
+  background:linear-gradient(180deg,rgba(5,7,20,.85),rgba(5,7,20,0));
+  backdrop-filter:saturate(130%) blur(2px);
+}
+.hdr-title{opacity:.9}
+
+/* grid */
+.about-grid{
+  position:relative;z-index:1;
+  width:min(1100px,92vw);
+  margin:0 auto;
+  padding:96px 0 56px;
+  display:grid;
+  grid-template-columns: 380px 1fr;
+  grid-template-rows: auto auto auto; /* room for contact */
+  gap:18px;
+}
+
+/* cards */
+.card{
+  background:var(--card);
+  border:3px solid var(--edge);
+  border-radius:18px;
+  padding:16px;
+  box-shadow:0 10px 30px var(--edgeSoft);
+}
+
+/* profile */
+.profile{display:flex;flex-direction:column;gap:12px}
+.avatar-wrap{
+  border:3px solid var(--edge);
+  border-radius:14px; padding:4px; margin:0;
+  background:rgba(9,16,42,.6);
+}
+.avatar{display:block;width:100%;height:auto;border-radius:10px;object-fit:cover;aspect-ratio: 4/5}
+.who{text-align:center}
+.name{font-size:18px;margin:.2rem 0 .25rem}
+.roles{color:var(--muted);font-size:12px}
+
+/* bio */
+.bio h3, .skills h3, .journey h3, .contact h3{margin:.2rem 0 .8rem}
+.bio p{line-height:1.6;font-size:12px;margin:.6rem 0}
+
+/* skills */
+.pill-list{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.pill-list li{
+  border:2px solid var(--edge);
+  border-radius:999px;padding:8px 10px;background:#09102a;
+  font-size:12px;white-space:nowrap
+}
+
+/* timeline */
+.tl{display:grid;gap:10px}
+.tl__item{position:relative;padding-left:86px;min-height:28px}
+.tl__item span{position:absolute;left:10px;top:0;color:var(--muted)}
+
+/* layout areas */
+.profile{grid-column:1;grid-row:1 / span 2}
+.bio{grid-column:2;grid-row:1}
+.skills{grid-column:1;grid-row:3}
+.journey{grid-column:2;grid-row:2}
+.contact{grid-column:2;grid-row:3} /* NEW: sits opposite Skills */
+
+/* contact card */
+.contact-links{
+  display:flex;justify-content:center;align-items:center;
+  gap:18px; padding:8px 0 4px;
+}
+.ico{
+  width:70px;height:70px;border-radius:16px;
+  display:grid;place-items:center;
+  background:#0f1738;border:2px solid var(--edge);
+  box-shadow:0 8px 22px var(--edgeSoft);
+  transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+}
+.ico:hover{transform:translateY(-2px);box-shadow:0 12px 28px var(--edgeSoft);background:#101c44}
+.ico:active{transform:translateY(0)}
+.ico svg{width:34px;height:34px;fill:#c8f7ff}
+.contact-note{margin:.7rem 0 0;font-size:12px;text-align:center}
+.mail-link{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+.mail-link:hover{opacity:.85}
+
+/* button */
+.btn{
+  font-family:"Press Start 2P";font-size:12px;
+  padding:8px 12px;border-radius:14px;border:2px solid #c8f7ff;
+  background:#0f1738;color:#c8f7ff;text-decoration:none
+}
+
+/* RESPONSIVE */
+@media (max-width: 980px){
+  .about-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .profile{grid-column:1;grid-row:auto}
+  .bio{grid-column:1}
+  .journey{grid-column:1}
+  .skills{grid-column:1}
+  .contact{grid-column:1}
+  .avatar{aspect-ratio:3/4}
+}
+
+@media (max-width: 560px){
+  .mini-header{height:56px}
+  .hdr-title{font-size:12px}
+  .about-grid{padding-top:88px}
+  .bio p{font-size:11px}
+  .pill-list li{font-size:11px}
+  .ico{width:64px;height:64px}
+  .ico svg{width:30px;height:30px}
+}
+/* --- Profile hover mascot --- */
+.pfp-wrap{
+  position: relative;
+  display: block;
+  border-radius: 16px;
+  overflow: hidden; /* keeps the photo’s rounded corners */
+}
+
+.pfp{
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* wrapper handles the appear motion */
+.mascot-wrap{
+  position: absolute;
+  /* pop from the bottom-right of the photo; tweak if you like */
+  right: -8%;
+  bottom: -10%;
+  width: min(40%, 180px);
+  pointer-events: none;
+
+  opacity: 0;
+  transform: translateY(10px) scale(.92) rotate(-2deg);
+  filter: drop-shadow(0 12px 26px rgba(124,244,255,.35));
+  transition:
+    opacity .38s cubic-bezier(.2,.9,.2,1),
+    transform .38s cubic-bezier(.2,.9,.2,1);
+  will-change: transform, opacity;
+}
+
+/* the inner img does the idle bob so it won't fight the appear transform */
+.mascot{
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: none;
+  transform-origin: 50% 80%;
+}
+
+/* hover → reveal + start bobbing */
+.pfp-wrap:hover .mascot-wrap{
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(0deg);
+}
+.pfp-wrap:hover .mascot{
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+/* gentle bob */
+@keyframes bob{
+  0%,100%{ transform: translateY(0) }
+  50%{ transform: translateY(-6px) }
+}
+
+/* prefers-reduced-motion: no animation, but still shows on hover */
+@media (prefers-reduced-motion: reduce){
+  .pfp-wrap:hover .mascot{ animation: none; }
+}
+
+/* touch devices (no hover): show it, lightly animated */
+@media (hover: none){
+  .mascot-wrap{
+    opacity: .95;
+    transform: translateY(0) scale(1);
+  }
+  .mascot{ animation: bob 3.2s ease-in-out infinite; }
+}
+/* === BIGGER FINN ON PROFILE HOVER (overrides) === */
+.pfp-wrap{
+  /* let the mascot spill outside the photo if needed */
+  overflow: visible;
+}
+
+/* much larger, anchored off the bottom-right of your photo */
+.mascot-wrap{
+  right: -20%;
+  bottom: -22%;
+  /* BIG: grows with the photo but capped nicely on desktop */
+  width: clamp(280px, 125%, 620px);
+  z-index: 3;
+}
+
+/* mobile/tablet: still big, but avoid covering everything */
+@media (max-width: 700px){
+  .mascot-wrap{
+    right: -10%;
+    bottom: -14%;
+    width: clamp(220px, 90vw, 520px);
+  }
+}
+/* === SUPER-SIZE FINN + MOUSE-FOLLOW HOOKS === */
+.pfp-wrap{
+  position: relative;
+  overflow: visible;               /* let Finn spill outside the photo */
+}
+
+/* Finn container (absolute inside .pfp-wrap) */
+.mascot-wrap{
+  position: absolute;
+  right: -80%;
+  bottom: 60%;
+  width: clamp(360px, 170%, 880px); /* << even bigger */
+  pointer-events: none;
+  z-index: 4;
+  will-change: transform, opacity, filter;
+  filter: drop-shadow(0 18px 40px rgba(80,170,255,.35));
+
+  /* transform driven by custom props for smooth JS control */
+  --mx: 0px;     /* mouse X offset */
+  --my: 0px;     /* mouse Y offset */
+  --scale: .86;  /* pre-appear size */
+  --rot: -12deg; /* pre-appear tilt */
+
+  opacity: 0;
+  transform: translate3d(var(--mx), var(--my), 0)
+             scale(var(--scale)) rotate(var(--rot));
+  transition: transform .35s cubic-bezier(.2,.9,.2,1),
+              opacity .28s ease, filter .28s ease;
+}
+
+/* visible state (toggled by JS) */
+.mascot-wrap.mascot--in{
+  opacity: 1;
+  --scale: 1.45;   /* bigger when in */
+  --rot: 0deg;
+}
+
+/* bob the image itself so it doesn't fight the container transform */
+.mascot-img{
+  width: 100%; height: auto; display: block;
+  animation: finnBob 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes finnBob{
+  from{ transform: translateY(-6px); }
+  to  { transform: translateY( 8px); }
+}
+
+/* responsive tweaks */
+@media (max-width: 700px){
+  .mascot-wrap{
+    right: -14%;
+    bottom: -16%;
+    width: clamp(280px, 95vw, 640px);
+  }
+}

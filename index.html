@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <title>FinnTheDuck • Prologue</title>
+
+  <!-- Pixel font -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+  <!-- Preload key art for smooth entrance -->
+  <link rel="preload" as="image" href="assets/portal.PNG" />
+  <link rel="preload" as="image" href="assets/finn1.PNG" />
+  <link rel="preload" as="image" href="assets/finn2.PNG" />
+  <link rel="preload" as="image" href="assets/finn3.PNG" />
+
+  <link rel="stylesheet" href="firstpage.css" />
+</head>
+<body>
+  <!-- ===== Universe background ===== -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"></div>
+  <div id="shootingLayer" class="shooting-layer" aria-hidden="true"></div>
+  <div class="runes" aria-hidden="true">
+    <span>✧</span><span>✦</span><span>✺</span><span>✷</span>
+    <span>✶</span><span>✦</span><span>✧</span><span>✶</span>
+  </div>
+
+  <!-- ===== Center stage: portal → Finn ===== -->
+  <main class="stage" aria-label="Prologue scene">
+    <div class="portal-wrap" aria-live="polite">
+      <!-- soft aura/vignette hook -->
+      <div class="stage-glow" aria-hidden="true"></div>
+
+      <!-- portal -->
+      <img id="portal" class="portal hidden" src="assets/portal.PNG" alt="" aria-hidden="true" />
+
+      <!-- orbiting particles -->
+      <div class="particles" aria-hidden="true">
+        <div></div><div></div><div></div><div></div><div></div>
+      </div>
+
+      <!-- Finn emerges through portal -->
+      <img id="finn" class="finn hidden" src="assets/finn1.PNG" alt="FinnTheDuck greets you through a glowing portal." />
+
+      <!-- Idle “still deciding…” bubble over Finn -->
+      <div id="idleBubble" class="speech-bubble hidden" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <!-- ===== RPG dialog ===== -->
+  <section id="dialog" class="dialog hidden" aria-label="Dialog">
+    <div class="dialog__frame">
+      <div class="dialog__name">FinnTheDuck</div>
+      <div id="dialogText" class="dialog__text" aria-live="polite"></div>
+      <div class="dialog__controls">
+        <button id="nextBtn" class="btn" disabled aria-label="Next line">▶ next</button>
+        <!-- optional: allow skipping the intro if user wants -->
+        <button id="skipIntro" class="btn btn-ghost" aria-label="Skip intro">skip</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Choice buttons (only after intro lines) ===== -->
+  <nav id="choices" class="choices hidden" aria-label="Choice">
+    <div class="choice-row">
+      <button id="chooseGo" class="btn" aria-label="Enter Finn’s world">Let’s gooo</button>
+      <button id="chooseLater" class="btn btn-ghost" aria-label="Maybe later">Uhmmm, maybe next time?</button>
+    </div>
+    <!-- kept for compatibility; your JS can ignore this now -->
+    <div id="idleHint" class="idle-hint" aria-hidden="true"></div>
+  </nav>
+
+  <!-- ===== Liquid warp transition overlay ===== -->
+  <div id="liquid" class="liquid" aria-hidden="true"></div>
+
+  <!-- SVG displacement filter for the warp -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="warpDistort">
+        <feTurbulence type="fractalNoise" baseFrequency="0.010" numOctaves="2" seed="7" result="noise">
+          <animate attributeName="baseFrequency" dur="1.9s" values="0.010;0.024;0.010" repeatCount="1" />
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="26">
+          <animate attributeName="scale" dur="1.9s" values="0;52;26;0" repeatCount="1" />
+        </feDisplacementMap>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Fallback when JS is disabled -->
+  <noscript>
+    <style>
+      .stage, .dialog, .choices { display:none !important; }
+      .noscript-msg { position:fixed; inset:0; display:grid; place-items:center; color:#eaf6ff; background:#050511; font-family:"Press Start 2P", monospace; padding:24px; text-align:center;}
+    </style>
+    <div class="noscript-msg">This intro needs JavaScript. Please enable it to enter Finn’s world.</div>
+  </noscript>
+
+  <script src="firstpage.js"></script>
+</body>
+</html>

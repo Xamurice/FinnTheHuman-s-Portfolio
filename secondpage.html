@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-universe="on" data-onboard-key="ftd_onboarding_second_done">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FinnTheDuck • Portfolio</title>
+  <meta name="theme-color" content="#050511" />
+  <meta name="description" content="Wizarding pixels, friendly spells, and cozy cosmic vibes — the portfolio of FinnTheDuck." />
+
+  <!-- Fonts (preconnect + load) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="secondpage.css" />
+
+  <!-- Prevent header/hero flash; JS will reveal -->
+  <script>document.documentElement.classList.add('prehide-ui');</script>
+</head>
+<body data-intro="auto">
+  <!-- Skip link for keyboard users -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========================= Backgrounds ========================= -->
+  <canvas id="bgStars" aria-hidden="true"></canvas>
+  <div class="bg-orbs"   aria-hidden="true"></div>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="bg-dust"   aria-hidden="true"></div>
+  <!-- IMPORTANT: bg3d must be a canvas (not a div) -->
+  <canvas id="bg3d" aria-hidden="true" style="position:fixed;inset:0;z-index:1;pointer-events:none"></canvas>
+
+  <!-- optional SVG fx defs for glow/spark -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="fx-glow">
+        <feGaussianBlur stdDeviation="3" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="fx-spark">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="7" result="t"/>
+        <feColorMatrix type="saturate" values="0" />
+        <feComponentTransfer>
+          <feFuncA type="table" tableValues="0 1 0"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ========================= Header / Navigation ========================= -->
+  <header class="site-header spell-target" role="banner" data-appear="spell">
+    <nav class="nav nav--center nav--glass cosmic-nav" aria-label="Primary">
+      <button class="nav-burger" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul id="navMenu" class="nav-menu nav-menu--center cosmic-nav__list" role="list">
+        <li><a class="nav-pill cosmic-link" href="#hero"    data-nav><span>Home</span></a></li>
+        <li><a class="nav-pill cosmic-link" href="#about"   data-nav><span>About</span></a></li>
+        <li><a class="nav-pill cosmic-link" href="#works"   data-nav><span>Works</span></a></li>
+        <li><a class="nav-pill cosmic-link" href="#contact" data-nav><span>Contact</span></a></li>
+      </ul>
+
+      <!-- Indicator (outside UL; JS positions it) -->
+      <span class="nav-indicator cosmic-nav__indicator nav-comet" aria-hidden="true"></span>
+
+      <div id="spellNav" class="spell-layer" aria-hidden="true"></div>
+    </nav>
+
+    <div class="scrollbar" aria-hidden="true"><span class="scrollbar__bar"></span></div>
+  </header>
+
+  <!-- ========================= Main ========================= -->
+  <main id="main" tabindex="-1">
+    <!-- ======= HERO ======= -->
+    <section id="hero" class="section hero hero--no-art" aria-labelledby="hero-title" data-section>
+      <div class="hero__inner hero__inner--wide hero--single">
+        <div class="hero__copy spell-target" data-parallax="0.04" data-appear="spell">
+          <h1 id="hero-title" class="title title--xl title--tight title--stack">
+            <span class="title-prefix">Hi, I am</span>
+            <span class="name-line">
+              <span
+                id="nameMorph"
+                class="morph"
+                aria-live="polite"
+                aria-atomic="true"
+                data-words='["Finn","FinnTheHuman","Duc"]'
+                data-speed="2400"
+                data-scramble="720"
+                data-glitch="true"
+                data-fit="shrink"
+                data-fit-min="28"
+                data-fit-max="92"
+              >Finn</span>
+            </span>
+          </h1>
+
+          <p class="subtitle subtitle--center">
+            <span
+              id="roleCycler"
+              class="role role--pill"
+              aria-live="polite"
+              aria-atomic="true"
+              data-roles='["3D Artist","2D Artist","Designer","Editor"]'
+              data-speed="2400"
+            >3D Artist</span>
+          </p>
+
+          <div class="cta">
+            <a href="#contact" class="btn btn-primary" id="ctaContact" data-tilt data-ripple>Contact me</a>
+            <a href="#works"   class="btn btn-ghost"   id="ctaWorks"   data-tilt data-ripple>See my works</a>
+          </div>
+
+          <div id="spellTitle" class="spell-layer" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= ABOUT ======= -->
+    <section id="about" class="section about" aria-labelledby="about-title" data-section>
+      <div class="about__grid">
+        <header class="about__lead" data-parallax="0.03">
+          <h2 id="about-title">About Me</h2>
+          <p>I’m Duc — I design playful web experiences and make 2D/3D art and animation.</p>
+          <a href="thirdpage.html" class="btn" data-ripple>View More</a>
+        </header>
+
+        <article class="about__card" aria-label="Portrait & traits" data-tilt>
+          <img src="assets/finn1.PNG" alt="Finn portrait" width="640" height="640" decoding="async" loading="lazy" />
+          <ul class="about__list">
+            <li>Clean, minimalist design</li>
+            <li>Juicy motion &amp; micro-interactions</li>
+            <li>HTML/CSS/JS only — no frameworks</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======= WORKS ======= -->
+    <section id="works" class="section works" aria-labelledby="works-title" data-section>
+      <div class="works__head" data-parallax="0.02">
+        <h2 id="works-title">Works</h2>
+        <div class="filters" role="toolbar" aria-label="Filter projects">
+          <button class="chip is-active" data-filter="all"    data-ripple type="button">All</button>
+          <button class="chip"             data-filter="web"    data-ripple type="button">Web</button>
+          <button class="chip"             data-filter="art"    data-ripple type="button">Art</button>
+          <button class="chip"             data-filter="motion" data-ripple type="button">Motion</button>
+        </div>
+      </div>
+
+      <div class="work-grid">
+        <a class="work" data-type="web"    href="#" data-tilt><figure class="work__thumb" aria-hidden="true"></figure><figcaption class="work__meta"><div class="work__title">Astral Landing</div><div class="work__tags">web • motion</div></figcaption></a>
+        <a class="work" data-type="art"    href="#" data-tilt><figure class="work__thumb" aria-hidden="true"></figure><figcaption class="work__meta"><div class="work__title">Pixel Familiar</div><div class="work__tags">art</div></figcaption></a>
+        <a class="work" data-type="motion" href="#" data-tilt><figure class="work__thumb" aria-hidden="true"></figure><figcaption class="work__meta"><div class="work__title">Portal Bloom</div><div class="work__tags">motion</div></figcaption></a>
+        <a class="work" data-type="web"    href="#" data-tilt><figure class="work__thumb" aria-hidden="true"></figure><figcaption class="work__meta"><div class="work__title">Glyph Garden</div><div class="work__tags">web</div></figcaption></a>
+      </div>
+    </section>
+
+    <!-- ======= CONTACT ======= -->
+    <section id="contact" class="section contact" aria-labelledby="contact-title" data-section>
+      <h2 id="contact-title">Contact Me</h2>
+      <p>Got a spell to cast together? Reach out!</p>
+      <form class="contact__form" onsubmit="return false;">
+        <div class="form-row">
+          <input type="text"  placeholder="Your name" required />
+          <input type="email" placeholder="Email"     required />
+        </div>
+        <textarea rows="5" placeholder="Message"></textarea>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" data-ripple>Send</button>
+          <a class="btn btn-ghost" href="mailto:you@example.com" data-ripple>Email me directly</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Back to top -->
+  <button id="toTop" class="to-top" aria-label="Back to top" type="button">▲</button>
+
+  <!-- ========================= Footer ========================= -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer__inner">
+      <div class="social">
+        <a href="#" aria-label="Twitter"    data-tilt>Twitter</a>
+        <a href="#" aria-label="ArtStation" data-tilt>ArtStation</a>
+        <a href="#" aria-label="GitHub"     data-tilt>GitHub</a>
+      </div>
+      <div>© <span id="y"></span> FinnTheDuck • crafted with pixels</div>
+    </div>
+  </footer>
+
+  <!-- Page logic -->
+  <script src="secondpage.js" defer></script>
+
+  <!-- No-JS fallback -->
+  <noscript>
+    <style>
+      .site-header, .hero__copy { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
+    </style>
+  </noscript>
+  <span id="nameMorph" class="morph" data-emote-src="assets/finnthehuman.PNG" ...>Finn</span>
+
+</body>
+</html>

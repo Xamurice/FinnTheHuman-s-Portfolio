@@ -1,0 +1,147 @@
+:root{
+  --ink:#eaf6ff; --muted:#a8d8ff; --accent:#7cf4ff;
+  --bg:#050511; --glass: rgba(10,12,30,.92); --frame:#baf0ff;
+
+  /* motion tuning */
+  --ease-spring: cubic-bezier(.2,.9,.2,1);
+  --ease-soft: cubic-bezier(.22,.61,.36,1);
+  --dur-fast: 280ms;
+  --dur-med: 560ms;
+  --dur-slow: 900ms;
+}
+
+/* Base */
+*{ box-sizing:border-box }
+html,body{ height:100%; margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Press Start 2P", monospace; text-rendering:optimizeLegibility; }
+img{ max-width:100%; display:block; height:auto }
+.hidden{ display:none !important }
+
+/* Backgrounds (same look) */
+#bgStars,.bg-orbs,.bg-aurora,.bg-dust,#bg3d { pointer-events:none }
+#bgStars{ position:fixed; inset:0; z-index:0 }
+body::before{
+  content:""; position:fixed; inset:-10%; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(1000px 700px at 18% 72%, rgba(124,244,255,.14), transparent 60%),
+    radial-gradient(760px 520px at 82% 28%, rgba(255,118,214,.12), transparent 60%),
+    radial-gradient(980px 640px at 50% 12%, rgba(114,92,255,.12), transparent 60%);
+  filter: blur(72px);
+  animation: bgDrift 50s linear infinite;
+}
+@keyframes bgDrift{ from{ transform:translateY(0) } to{ transform:translateY(-80px) } }
+.bg-orbs{
+  position:fixed; inset:-15% -10%; z-index:0; filter:blur(80px);
+  background:
+    radial-gradient(800px 520px at 18% 70%, rgba(124,244,255,.14), transparent 60%),
+    radial-gradient(680px 420px at 78% 24%, rgba(255,118,214,.12), transparent 60%),
+    radial-gradient(900px 600px at 50% 10%,  rgba(114,92,255,.12), transparent 60%);
+  animation: orbsDrift 48s linear infinite;
+}
+@keyframes orbsDrift{ from{transform:translateY(0)} to{transform:translateY(-70px)} }
+.bg-aurora{
+  position:fixed; left:0; right:0; bottom:-40px; height:240px; z-index:0;
+  filter:blur(70px); background:linear-gradient(180deg, transparent, rgba(124,244,255,.22));
+  animation: auroraGlow 6s ease-in-out infinite alternate;
+}
+@keyframes auroraGlow{ from{opacity:.25} to{opacity:.8} }
+.bg-dust{
+  position:fixed; inset:0; z-index:1;
+  background:
+    radial-gradient(2px 2px at 10% 20%, rgba(210,245,255,.6) 60%, transparent 61%) repeat,
+    radial-gradient(2px 2px at 70% 65%, rgba(210,245,255,.85) 60%, transparent 61%) repeat,
+    radial-gradient(2px 2px at 40% 80%, rgba(210,245,255,.5) 60%, transparent 61%) repeat;
+  background-size: 400px 300px, 520px 400px, 360px 260px;
+  animation: dustDrift 38s linear infinite; opacity:.35;
+}
+@keyframes dustDrift{
+  from{background-position:0 0, 0 0, 0 0}
+  to  {background-position:600px 0, 520px -120px, -380px 140px}
+}
+#bg3d { position:fixed; inset:0; z-index:0 }
+
+/* Overlay */
+.onboard{
+  position:fixed; inset:0; display:grid; place-items:end center;
+  z-index:100000; pointer-events:auto;
+  background:linear-gradient(180deg, rgba(4,6,18,.0), rgba(4,6,18,.0));
+  opacity:0;
+  animation: overlayIn var(--dur-med) var(--ease-soft) forwards;
+}
+@keyframes overlayIn{ to{ background:linear-gradient(180deg, rgba(4,6,18,.66), rgba(4,6,18,0)); opacity:1 } }
+
+.pop-dock{
+  position:fixed; left:0; right:0; bottom:0; height:min(44vh, 440px);
+  overflow:hidden; pointer-events:none; z-index:100001;
+}
+#popFinn{
+  position:absolute; left:50%; bottom:0;
+  transform:translateX(-50%) translateY(100%) scale(.96);
+  width:clamp(380px, 62vw, 620px); image-rendering:pixelated;
+  filter:drop-shadow(0 12px 26px rgba(124,244,255,.45));
+  opacity:0; will-change: transform, opacity; pointer-events:none;
+}
+#popFinn.enter{ animation: popInSmooth 900ms var(--ease-spring) forwards }
+@keyframes popInSmooth{
+  0%{   transform:translateX(-50%) translateY(100%) scale(.96); opacity:0 }
+  60%{  transform:translateX(-50%) translateY(-2%)  scale(1.04); opacity:1 }
+  100%{ transform:translateX(-50%) translateY(0)    scale(1) }
+}
+
+/* Dialog */
+.intro-dialog{
+  position:fixed; left:50%; transform:translateX(-50%) translateY(12px);
+  bottom: clamp(22px, 28vh, 240px);
+  width:min(92vw, 1000px); z-index:100002; pointer-events:auto;
+  opacity:0; will-change: transform, opacity;
+  animation: dialogIn var(--dur-fast) var(--ease-soft) .18s forwards;
+}
+@keyframes dialogIn{
+  to{ transform:translateX(-50%) translateY(0); opacity:1 }
+}
+.intro-frame{
+  background:var(--glass); border:3px solid var(--frame); border-radius:20px;
+  box-shadow:0 0 60px rgba(124,244,255,.55), 0 0 140px rgba(124,244,255,.18);
+  padding: clamp(18px, 2.2vw, 28px);
+}
+.intro-text{
+  min-height: clamp(90px, 9vw, 150px);
+  font-size: clamp(12px, 1.6vw, 18px);
+  line-height: 1.95; letter-spacing:.3px; color: var(--ink);
+}
+.btn{
+  font-family:"Press Start 2P", monospace; font-size:12px;
+  padding:10px 14px; border-radius:14px; border:2px solid #c8f7ff;
+  background:#0f1738; color:#c8f7ff; cursor:pointer;
+  box-shadow:0 6px 0 #6ad7eb, 0 0 24px rgba(124,244,255,.2);
+  transition: transform .12s var(--ease-soft), box-shadow .18s var(--ease-soft);
+}
+.btn:hover{ transform:translateY(-2px); box-shadow:0 8px 0 #6ad7eb, 0 0 30px rgba(124,244,255,.35) }
+
+/* Mascot + bubble */
+.mascot{
+  position:fixed; bottom:18px; right:-40%;
+  width:clamp(180px, 22vw, 280px); image-rendering:pixelated; z-index:100003;
+  filter:drop-shadow(0 8px 22px rgba(124,244,255,.4)); opacity:0;
+}
+.mascot.enter{ animation: mascotIn var(--dur-med) var(--ease-spring) forwards }
+@keyframes mascotIn{ to{ right:24px; opacity:1 } }
+.comic-bubble{
+  position:fixed; margin-top:-23px; max-width:min(44ch, 48vw);
+  padding:10px 12px; border:2px solid #c8f7ff; border-radius:14px;
+  background:var(--glass); color:#e6f1ff;
+  font-size: clamp(10px, 1.2vw, 13px); line-height:1.7;
+  box-shadow:0 0 24px rgba(124,244,255,.45), 0 0 80px rgba(124,244,255,.18);
+  opacity:0; transform:translateY(8px); z-index:100004;
+}
+.comic-bubble.show{ animation: bubbleIn var(--dur-fast) var(--ease-soft) forwards }
+@keyframes bubbleIn{ to{ opacity:1; transform:none } }
+.comic-bubble.hide{ animation: bubbleOut var(--dur-fast) var(--ease-soft) forwards }
+@keyframes bubbleOut{ to{ opacity:0; transform:translateY(8px) } }
+
+/* Reduce motion */
+@media (prefers-reduced-motion:reduce){
+  *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important }
+  #popFinn{ transform:translateX(-50%) translateY(0) scale(1) !important; opacity:1 !important }
+  .intro-dialog{ opacity:1 !important; transform:translateX(-50%) translateY(0) !important }
+}

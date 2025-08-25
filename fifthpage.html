@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Works — Fifth Page</title>
+  <link rel="stylesheet" href="fifthpage.css" />
+</head>
+<body>
+    <!-- Animated background -->
+<div class="bg" aria-hidden="true">
+  <div class="bg-gradient"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+</div>
+
+  <header class="site-header">
+    <a class="back" href="secondpage.html" aria-label="Go back to previous page">← Back</a>
+    <h1 class="logo">Works</h1>
+
+    <div class="header-actions">
+      <nav class="filters" aria-label="Filters">
+        <button class="chip is-active" data-filter="all">All</button>
+        <button class="chip" data-filter="artwork">Artwork</button>
+        <button class="chip" data-filter="wip">WIP</button>
+        <button class="chip" data-filter="video:3d">3D Character</button>
+        <button class="chip" data-filter="video:web">Website</button>
+        <button class="chip" data-filter="video:motion">Motion Graphic</button>
+        <button class="chip" data-filter="video:sequence">Sequence Drawing</button>
+      </nav>
+
+      <input id="search" class="search" type="search" placeholder="Search title, tag, year…" aria-label="Search works" />
+      <button id="playToggle" class="btn" aria-pressed="false" title="Slideshow">Play</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Top viewer -->
+    <section class="viewer" aria-label="Featured work">
+      <button id="prevBtn" class="nav-btn" aria-label="Previous">‹</button>
+      <figure id="stage" class="stage" tabindex="0" aria-live="polite" aria-atomic="true">
+        <!-- media injected by JS -->
+        <figcaption id="caption" class="caption"></figcaption>
+      </figure>
+      <button id="nextBtn" class="nav-btn" aria-label="Next">›</button>
+    </section>
+
+    <!-- Progress + counter -->
+    <div class="progress" aria-hidden="true"><div id="bar" class="bar"></div></div>
+    <div class="counter" id="counter" aria-hidden="true">1 / 1</div>
+
+    <!-- Filmstrip -->
+    <section class="strip-wrap" aria-label="Thumbnails">
+      <button class="strip-arrow left" id="stripPrev" aria-label="Scroll thumbnails left">‹</button>
+      <div class="strip" id="thumbStrip" tabindex="0"></div>
+      <button class="strip-arrow right" id="stripNext" aria-label="Scroll thumbnails right">›</button>
+    </section>
+
+    <!-- All works grid -->
+    <section aria-label="All works">
+      <h2 class="grid-title">All Projects</h2>
+      <div id="grid" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Lightbox" hidden>
+    <div class="lightbox-top">
+      <button class="lightbox-close" id="lbClose" aria-label="Close">← Back</button>
+    </div>
+    <button class="lightbox-nav prev" id="lbPrev" aria-label="Previous">‹</button>
+    <div class="lightbox-body" id="lbBody"><!-- injected --></div>
+    <button class="lightbox-nav next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <script src="fifthpage.js" defer></script>
+</body>
+</html>
